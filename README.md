@@ -11,6 +11,25 @@ Painel de vendas em Python que também conversa: você pergunta em português, u
 - **Painel:** receita total, pedidos, ticket médio, clientes únicos, receita média por cliente, taxa de cancelamento, receita por mês e cidades que mais vendem. Tem filtro por categoria e por período.
 - **Conversa:** perguntas em português. Cada resposta mostra quais ferramentas foram usadas, com os argumentos e o resultado, para dar para conferir.
 
+## A conversa funcionando
+
+Aqui o modelo entendeu "móveis" e "primeiro semestre", escolheu a ferramenta e preencheu os argumentos sozinho. O valor veio do Python:
+
+![Pergunta sobre a receita de móveis no primeiro semestre, com a ferramenta e os argumentos usados](imagens/conversa.png)
+
+Quando a pergunta não tem resposta nos dados, ele avisa em vez de inventar um número:
+
+![Pergunta sobre lucro, em que o modelo explica que não há dados de custo](imagens/conversa-sem-dado.png)
+
+Perguntas que testei com o modelo `openrouter/free`, comparando com o cálculo do Python:
+
+| Pergunta | Ferramenta escolhida | Resposta | Confere? |
+| --- | --- | --- | --- |
+| Qual foi a receita total? | `receita_total` | R$ 653.416,96 | Sim |
+| Qual foi a receita de móveis no primeiro semestre? | `receita_total` | R$ 50.292,62 | Sim |
+| Quanto cada cliente gastou em média? | `receita_media_por_cliente` | R$ 6.951,24 | Sim |
+| Qual foi o lucro da loja? | nenhuma | Explicou que não há dados de custo | Sim |
+
 ## De onde vêm os dados
 
 `data/raw/sales.csv` é a planilha usada no desafio Data Pilot da DIO: 500 pedidos de uma loja em 2025, com produto, categoria, cliente, cidade, canal, quantidade, preço e status.
